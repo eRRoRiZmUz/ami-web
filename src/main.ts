@@ -1,7 +1,7 @@
 import { OrbView } from "./orb/view";
 import type { HudPhase } from "./orb/orbStates";
 
-const VERSION = "0.4.0"; // the published release of the terminal
+const VERSION = "0.5.1"; // the published release of the terminal
 
 const REPO = "https://github.com/eRRoRiZmUz/ami-terminal";
 const files = `${REPO}/releases/download/v${VERSION}/Ami-Terminal-${VERSION}`;
@@ -21,6 +21,7 @@ $<HTMLAnchorElement>("all").href = `${REPO}/releases`;
 
 const en: Record<string, string> = {
   navFeatures: "Features",
+  navUl: "Assistant",
   navInstall: "Install",
   title: "The terminal, alive",
   lead: "Ami shows your projects, your computer's load and why a command failed in one window. Ask it something and it answers out loud. Free and open source.",
@@ -29,7 +30,7 @@ const en: Record<string, string> = {
   ver: "Version",
   sizes: "macOS (Apple silicon, Intel) 6 MB, Windows 10, 11 (beta).",
   orbLabel: "Show the orb's next state",
-  shotAlt: "The Ami Terminal window: tabs on top, projects on the left, commands in the middle, CPU, git and Ultron on the right",
+  shotAlt: "The Ami Terminal window: tabs on top, projects on the left, commands in the middle, CPU, git and the Ami assistant on the right",
   featTitle: "For everyday work",
   f1t: "Start a project with one click",
   f1: "Add a folder and give it a command such as <code>npm run dev</code>. From then on one click opens the tab and starts the server.",
@@ -38,7 +39,7 @@ const en: Record<string, string> = {
   f3t: "Every project has its own tabs",
   f3: "Each project is an icon in the strip on the left. Click it to see its tabs. Tabs and split panes are still there when you open the app again.",
   f4t: "Find the command that failed",
-  f4: "Every command has a coloured dot beside it: green when it worked, red when it failed. Point at the dot to copy the output, run the command again or let Ultron explain it.",
+  f4: "Every command has a coloured dot beside it: green when it worked, red when it failed. Point at the dot to copy the output, run the command again or let the Ami assistant explain it.",
   f5t: "Suggestions before you finish typing",
   f5: "In zsh and bash they come from your history, files, git branches and the scripts in <code>package.json</code>. Press the right arrow key to take one.",
   f6t: "English and Mongolian",
@@ -49,15 +50,15 @@ const en: Record<string, string> = {
   f8: "Hold Command (Ctrl on Windows) and click a web link or a file path in the output. Scripts and programs are not opened, only shown in their folder.",
   f9t: "Open from Finder",
   f9: "On a Mac you can open a folder or a <code>.command</code> file with Ami. The script doesn't run by itself, it waits in the command line.",
-  ulTitle: "Ultron stays on your computer",
+  ulTitle: "The Ami assistant stays on your computer",
   ul1: "Press the orb, ask in English, and it answers out loud. Read three sentences to teach it your voice and it ignores everyone else. It never runs a command: it puts it in the command line and leaves Enter to you.",
   ul2: "The models that listen, answer and speak all run on your computer. Your questions, terminal text and recordings are not sent to the internet. No account, no telemetry.",
-  ul3: "Ultron is optional. It is a single download of about 5 GB. The answering model is small, so check what it tells you.",
+  ul3: "The assistant is optional. It is a single download of about 5 GB. The answering model is small, so check what it tells you.",
   useTitle: "How much memory it uses",
   use2: "Server with speech recognition",
   use3: "While speaking",
   use4: "The answering model",
-  useNote: "Measured on an M4 Mac with 16 GB of memory. Ultron doesn't start until your first question and stops when you quit the terminal. The voice and answering models give their memory back after a quiet minute.",
+  useNote: "Measured on an M4 Mac with 16 GB of memory. The assistant doesn't start until your first question and stops when you quit the terminal. The voice and answering models give their memory back after a quiet minute.",
   insTitle: "Install",
   m1: "Open the file and drag Ami Terminal into Applications.",
   m2: "macOS will refuse to open it the first time, because Apple hasn't notarized the app yet.",
@@ -76,7 +77,7 @@ const mnAlt = $<HTMLImageElement>("shot").alt;
 // ── The orb: each press shows what it does in the next state ──
 
 const states: { phase: HudPhase; mn: string; en: string }[] = [
-  { phase: "idle", mn: "Энэ бол Ultron. Дээр нь дараад үзээрэй.", en: "This is Ultron. Press it." },
+  { phase: "idle", mn: "Энэ бол Ami туслах. Дээр нь дараад үзээрэй.", en: "This is the Ami assistant. Press it." },
   { phase: "listening", mn: "Сонсож байна: таны дууны чангаар хөдөлнө.", en: "Listening: it moves with the loudness of your voice." },
   { phase: "thinking", mn: "Бодож байна: хариултаа бэлдэж байна.", en: "Thinking: it is working on the answer." },
   { phase: "speaking", mn: "Ярьж байна: хариултаа дуугаар хэлнэ.", en: "Speaking: it says the answer out loud." },
