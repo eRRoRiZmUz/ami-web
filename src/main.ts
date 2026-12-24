@@ -3,7 +3,10 @@ import type { HudPhase } from "./orb/orbStates";
 
 const VERSION = "0.5.1"; // the published release of the terminal
 
+const BROWSER_VERSION = "0.2.0"; // the published release of the browser
+
 const REPO = "https://github.com/eRRoRiZmUz/ami-terminal";
+const BROWSER = "https://github.com/eRRoRiZmUz/ami-browser";
 const files = `${REPO}/releases/download/v${VERSION}/Ami-Terminal-${VERSION}`;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -15,6 +18,8 @@ for (const n of ["", "2"]) {
 $(windows ? "get-win" : "get-mac").classList.add("main");
 $("version").textContent = VERSION;
 $<HTMLAnchorElement>("source").href = REPO;
+$<HTMLAnchorElement>("get-browser").href = `${BROWSER}/releases/download/v${BROWSER_VERSION}/Ami-Browser-${BROWSER_VERSION}-arm64.dmg`;
+$<HTMLAnchorElement>("browser-source").href = BROWSER;
 $<HTMLAnchorElement>("all").href = `${REPO}/releases`;
 
 // ── Language: the page is written in Mongolian, English replaces it ──
@@ -23,6 +28,7 @@ const en: Record<string, string> = {
   navFeatures: "Features",
   navUl: "Assistant",
   navInstall: "Install",
+  navBrowser: "Browser",
   title: "The terminal, alive",
   lead: "Ami shows your projects, your computer's load and why a command failed in one window. Ask it something and it answers out loud. Free and open source.",
   getMac: "Download for Mac",
@@ -66,6 +72,19 @@ const en: Record<string, string> = {
   w1: "Run the setup file. It doesn't need administrator rights.",
   w2: "If SmartScreen warns you, click More info, then Run anyway.",
   w3: "The Windows version is a beta. If something breaks, please report it on GitHub.",
+  brTitle: "Ami Browser keeps home and work apart",
+  brLead: "A web browser in which every space has its own tabs, history and sign-ins. Use one Google account at home and another at work. This is a trial version.",
+  brAlt: "The Ami Browser window: address bar, tabs and spaces on the left, the open page on the right",
+  b1t: "The window takes the colour of the page",
+  b1: "The address bar, tabs and spaces are all on the left, in the colours of the page you have open.",
+  b2t: "See who is signed in",
+  b2: "Sign in to Google and the name and picture of the account appear on the space. You can change the name and colour of a space yourself.",
+  brGet: "Install on a Mac",
+  c1: "Open the file and drag Ami Browser into Applications.",
+  c2: "If macOS refuses to open it the first time, go to System Settings, Privacy &amp; Security and click Open Anyway.",
+  brButton: "Download Ami Browser",
+  brSmall: "130 MB. A Mac with Apple silicon (M1 or later) and macOS 13 or later. No Windows version yet. It doesn't update itself, and protected video such as Netflix doesn't play. The menus are mostly in Mongolian.",
+  brSource: "Source code of the browser",
   source: "Source code on GitHub",
   all: "All versions",
   credit: 'MIT License. The orb comes from <a href="https://github.com/codeWithNitish01/OpenUltron">OpenUltron</a>. Ami is not an official version of OpenUltron.',
@@ -73,6 +92,8 @@ const en: Record<string, string> = {
 const texts = [...document.querySelectorAll<HTMLElement>("[data-t]")].map((e) => ({ e, key: e.dataset.t!, mn: e.innerHTML }));
 const mnOrbLabel = $("orb").getAttribute("aria-label")!;
 const mnAlt = $<HTMLImageElement>("shot").alt;
+const browserShot = document.querySelector<HTMLImageElement>("#browser img")!;
+const mnBrowserAlt = browserShot.alt;
 
 // ── The orb: each press shows what it does in the next state ──
 
@@ -101,6 +122,7 @@ function setLang(to: "mn" | "en") {
   $("orb").setAttribute("aria-label", to === "mn" ? mnOrbLabel : en.orbLabel);
   const shot = $<HTMLImageElement>("shot");
   shot.alt = to === "mn" ? mnAlt : en.shotAlt;
+  browserShot.alt = to === "mn" ? mnBrowserAlt : en.brAlt;
   shot.src = `./shot-${to}.jpg`;
   $("lang").textContent = to === "mn" ? "English" : "Монгол";
   $("lang").lang = to === "mn" ? "en" : "mn";
